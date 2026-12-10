@@ -1,7 +1,7 @@
 // Demande d'envoi déposée par le bouton de l'app (Firestore nc_print_cmd/rapport)
 // usage : node scripts/request.mjs check | done
 import fs from 'node:fs';
-const P=process.env.FB_PROJECT||'luxvisual-nc-print';
+const P=process.env.FB_PROJECT||'luxvisual-nc';
 const U=`https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents/nc_print_cmd/rapport`;
 const mode=process.argv[2];
 if(mode==='check'){

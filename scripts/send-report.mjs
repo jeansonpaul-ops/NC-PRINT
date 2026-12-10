@@ -4,7 +4,7 @@ const key=process.env.RESEND_API_KEY;
 if(!key){console.error('RESEND_API_KEY absent : envoi impossible.');fs.writeFileSync('report/send-result.json',JSON.stringify({ok:0,errors:['clé RESEND_API_KEY absente']}));process.exit(1)}
 let to=(process.env.REPORT_TO||'').split(',').map(s=>s.trim()).filter(Boolean);
 if(!to.length){
-  try{const r=await fetch('https://firestore.googleapis.com/v1/projects/'+(process.env.FB_PROJECT||'luxvisual-nc-print')+'/databases/(default)/documents/nc_print_cmd/config');
+  try{const r=await fetch('https://firestore.googleapis.com/v1/projects/'+(process.env.FB_PROJECT||'luxvisual-nc')+'/databases/(default)/documents/nc_print_cmd/config');
     if(r.ok){const d=await r.json();to=(d.fields?.to?.arrayValue?.values||[]).map(v=>v.stringValue).filter(Boolean)}}catch(e){console.error('config destinataires',e.message)}
 }
 if(!to.length)to=['pao@luxvisual.lu'];

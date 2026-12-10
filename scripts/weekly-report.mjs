@@ -2,7 +2,7 @@
 // Sorties : report/rapport.html, report/meta.json, report/*.png
 import fs from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
-const PROJECT=process.env.FB_PROJECT||'luxvisual-nc-print';
+const PROJECT=process.env.FB_PROJECT||'luxvisual-nc';
 const TZ='Europe/Luxembourg';
 const FIXTURE=process.env.FIXTURE;
 const RAW='https://raw.githubusercontent.com/jeansonpaul-ops/NC-PRINT/main/report/';
