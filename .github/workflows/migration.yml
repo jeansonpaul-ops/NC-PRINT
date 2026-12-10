@@ -1,0 +1,14 @@
+name: Migration Firestore (unique)
+on:
+  push:
+    paths: ['migration/**', '.github/workflows/migration.yml']
+permissions:
+  contents: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node migration/copy.mjs
