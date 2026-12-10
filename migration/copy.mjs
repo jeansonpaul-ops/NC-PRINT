@@ -32,3 +32,4 @@ for(const col of ['nc_print','nc_print_cmd']){
   console.log(`${col} : source ${src.size}, destination ${after.size}, écarts ${diff}`);
   if(diff||after.size!==src.size)process.exit(1);
 }
+// recopie avant bascule 2026-12-10 18h
