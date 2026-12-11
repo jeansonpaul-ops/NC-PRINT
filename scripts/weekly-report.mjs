@@ -27,7 +27,7 @@ const ymd=d=>{const p=parts(d);return`${p.year}-${p.month}-${p.day}`};
 const dm=s=>{const[y,m,d]=s.split('-');return`${d}/${m}`};
 const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const fmtMin=m=>m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`:`${m} min`;
-const BLUE='#0066cc',TEAL='#0f8b8d',GREEN='#1e9e6a',INK='#14181f',MUTE='#5f6877',LINE='#e3e6eb';
+const BLUE='#1a8c5b',TEAL='#0e7fa6',GREEN='#0066cc',INK='#14181f',MUTE='#5f6877',LINE='#e3e6eb';
 const TYPE_COL={'Fond perdu insuffisant':'#1f6bff','Traits de coupe absents / mal positionnés':'#ff1f3d','Contour de découpe absent / non standard':'#f29a00','Image pixélisée':'#8b2bff','Fichier en RVB':'#00c2a8','Blanc non défini':'#ff6a00','Dimensions incorrectes':'#ff1f8e','Fichier corrompu':'#7ec800','Mauvais format (JPG/PDF)':'#00b4ff','Transparences non aplaties':'#12d14a','Amalgamme / Recto Verso mal préparé':'#d61fff','Autre':'#6b7a99'};
 const TYPE_BG={'Fond perdu insuffisant':'#dbe7ff','Traits de coupe absents / mal positionnés':'#ffdbe0','Contour de découpe absent / non standard':'#fff2db','Image pixélisée':'#ebdbff','Fichier en RVB':'#dbfffa','Blanc non défini':'#ffeadb','Dimensions incorrectes':'#ffdbed','Fichier corrompu':'#f2ffdb','Mauvais format (JPG/PDF)':'#dbf4ff','Transparences non aplaties':'#defce7','Amalgamme / Recto Verso mal préparé':'#f8dbff','Autre':'#eaecf0'};
 const TYPE_FG={'Fond perdu insuffisant':'#002366','Traits de coupe absents / mal positionnés':'#66000e','Contour de découpe absent / non standard':'#664100','Image pixélisée':'#2e0066','Fichier en RVB':'#006658','Blanc non défini':'#662a00','Dimensions incorrectes':'#660033','Fichier corrompu':'#406600','Mauvais format (JPG/PDF)':'#004866','Transparences non aplaties':'#085e21','Amalgamme / Recto Verso mal préparé':'#530066','Autre':'#08245e'};
@@ -69,7 +69,7 @@ const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
 function svgWrap(w,h,body){return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>`}
 function banner(){
   const w=1280,h=240;
-  return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a4fa8"/><stop offset=".4" stop-color="#0066cc"/><stop offset="1" stop-color="#0f8b8d"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>
+  return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14663f"/><stop offset=".4" stop-color="#1a8c5b"/><stop offset="1" stop-color="#0f8b8d"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>
   ${[60,104,152,204].map(r=>`<circle cx="1140" cy="40" r="${r}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>`).join('')}
   <path d="M30 48V28h20M1250 192v20h-20M30 192v20h20" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none"/>
   <text x="60" y="78" ${FF} font-size="24" font-weight="500" fill="#fff" fill-opacity=".8" letter-spacing="3">LUXVISUAL · PRODUCTION</text>
@@ -97,7 +97,7 @@ function cols(ms){
   const w=640,h=280,base=230,top=40,mx=Math.max(1,...ms.map(m=>m[1].c)),bw=56,gap=(w-60-ms.length*bw)/(ms.length-1||1);
   let body=`<line x1="30" y1="${base}" x2="610" y2="${base}" stroke="${LINE}" stroke-width="2"/>`;
   ms.forEach(([k,v],i)=>{const x=30+i*(bw+gap),bh=Math.max(4,Math.round(v.c/mx*(base-top))),cur=k===monthKey;
-    body+=`<rect x="${x}" y="${base-bh}" width="${bw}" height="${bh}" rx="5" fill="${cur?BLUE:'#9fc4e8'}"/>`+t(x+bw/2,base-bh-24,String(v.c),{size:16,w:700,a:'middle'})+t(x+bw/2,base-bh-8,fmtMin(v.t),{size:12,fill:MUTE,a:'middle'})+t(x+bw/2,base+22,MC[+k.slice(5)-1]+' '+k.slice(2,4),{size:13,fill:MUTE,a:'middle'})});
+    body+=`<rect x="${x}" y="${base-bh}" width="${bw}" height="${bh}" rx="5" fill="${cur?BLUE:'#a9d9c1'}"/>`+t(x+bw/2,base-bh-24,String(v.c),{size:16,w:700,a:'middle'})+t(x+bw/2,base-bh-8,fmtMin(v.t),{size:12,fill:MUTE,a:'middle'})+t(x+bw/2,base+22,MC[+k.slice(5)-1]+' '+k.slice(2,4),{size:13,fill:MUTE,a:'middle'})});
   return svgWrap(w,h,body);
 }
 const fontOpts={fontFiles:['scripts/fonts/DMSans.ttf','scripts/fonts/DejaVuSans.ttf','scripts/fonts/DejaVuSans-Bold.ttf'],loadSystemFonts:false,defaultFontFamily:'DM Sans'};
@@ -114,13 +114,13 @@ const img=(n,alt)=>`<img src="${RAW}${n}.png?v=${v}" width="592" alt="${esc(alt)
 const h3=s=>`<p style="font-size:16px;font-weight:bold;color:${INK};margin:28px 0 8px">${esc(s)}</p>`;
 const th=`padding:8px;text-align:left;font-size:12px;color:${MUTE};background:#f1f3f6;border-bottom:1px solid ${LINE}`,td=`padding:6px 8px;font-size:12px;color:${INK};border-bottom:1px solid ${LINE};vertical-align:top`;
 const kpi=(val,l,c)=>`<td style="padding:0 28px 0 0"><div style="font-size:30px;font-weight:bold;color:${c}">${val}</div><div style="font-size:12px;color:${MUTE}">${l}</div></td>`;
-const sev=g=>g?` <span style="color:${g==='Critique'?'#b3261e':g==='Majeure'?'#a85a00':GREEN};font-weight:bold">· ${esc(g)}</span>`:'';
+const sev=g=>g?` <span style="color:${g==='Critique'?'#b3261e':g==='Majeure'?'#a85a00':'#1e7a46'};font-weight:bold">· ${esc(g)}</span>`:'';
 const rows=week.length?week.map(n=>`<tr><td style="${td};white-space:nowrap">${dm(day(n))}</td><td style="${td}">${esc(n.client||'—')}<br><span style="color:${MUTE};font-size:12px">${esc(n.job||'')}</span></td><td style="${td}">${esc(n.graphiste||'—')}</td><td style="${td}">${(n.types&&n.types.length?n.types:[n.type]).filter(Boolean).map(tag).join('')}${sev(n.gravite)}</td><td style="${td};white-space:nowrap;text-align:right"><b>${n.timeLost||0}</b> min</td></tr>`).join('')
   :`<tr><td colspan="5" style="${td};color:${MUTE}">Aucune non-conformité cette semaine.</td></tr>`;
 const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f6f7f9"><tr><td align="center" style="padding:16px 8px">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;border:1px solid ${LINE}">
-<tr><td bgcolor="#0066cc" style="background:#0066cc;font-size:0;line-height:0"><img src="${RAW}banner.png?v=${v}" width="640" alt="NC Print — ${LABEL}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td bgcolor="#1a8c5b" style="background:#1a8c5b;font-size:0;line-height:0"><img src="${RAW}banner.png?v=${v}" width="640" alt="NC Print — ${LABEL}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:24px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>${kpi(week.length,custom?'NC sur la période':'NC cette semaine',BLUE)}${kpi(fmtMin(tl(week)),'temps perdu',TEAL)}${kpi(week.length?Math.round(tl(week)/week.length)+' min':'—','par NC',GREEN)}</tr></table>
 <p style="font-size:13px;color:${MUTE};margin:14px 0 0">Cumul de ${MOIS[+monthKey.slice(5)-1].toLowerCase()} : <b style="color:${TEAL}">${monthAll.length} NC · ${fmtMin(tl(monthAll))}</b></p>
